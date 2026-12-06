@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Before You Ape — Pre-swap token check for newcomers</title>
+<meta name="description" content="Paste a Solana token address. Get a plain-language verdict before you swap. Data: CoinGecko API + Solana.">
+<link rel="stylesheet" href="styles.css">
+<!-- Solana web3.js (for address encoding + RPC helpers). App works without it too. -->
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js" defer></script>
+<script src="config.js" defer></script>
+<script src="sample-data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⚡ CHECK BEFORE YOU APE</div>
+  <div class="top-actions">
+    <button id="langToggle" class="btn ghost" type="button">ID / EN</button>
+    <button id="walletBtn" class="btn ghost" type="button">Connect wallet</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="heroTitle">Before you swap, check the token.</h1>
+    <p class="sub" data-i18n="heroSub">Paste a Solana token address. We check liquidity, who controls the token, who holds most of it, and how the price moved — then tell you in plain words.</p>
+    <p class="wallet-line" id="walletLine" data-i18n="walletLine">Wallet not connected. Connecting is optional and read-only — we never ask you to sign or send anything.</p>
+  </section>
+
+  <section class="checker card">
+    <label for="tokenInput" class="big-label" data-i18n="inputLabel">Solana token address</label>
+    <div class="input-row">
+      <input id="tokenInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+        placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        value="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+      <button id="checkBtn" class="btn primary big" type="button">CHECK →</button>
+    </div>
+    <div class="examples">
+      <span data-i18n="tryLabel">Try:</span>
+      <button class="chip" type="button" data-token="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+      <button class="chip" type="button" data-token="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+      <button class="chip" type="button" data-token="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+    </div>
+    <p id="statusLine" class="status" role="status"></p>
+    <p id="sampleBanner" class="sample-banner" hidden></p>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div id="verdictBox" class="verdict">
+      <div id="verdictLabel" class="verdict-label">—</div>
+      <p id="verdictWhy" class="verdict-why"></p>
+      <ul id="reasonsList" class="reasons"></ul>
+      <p class="disclaimer" data-i18n="disclaimer">This is not financial advice. A “safe to look” verdict does not mean the price will go up — it only means we found no obvious red flag in the data above. Always do your own research.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card metric">
+        <h2 data-i18n="mPrice">Price &amp; market</h2>
+        <dl id="priceList"></dl>
+        <p class="plain" data-i18n="mPricePlain">Price is what one token costs right now. Market cap is price × all tokens in circulation — a rough size of the project.</p>
+      </div>
+      <div class="card metric">
+        <h2 data-i18n="mLiquidity">Liquidity &amp; pools</h2>
+        <dl id="poolList"></dl>
+        <p class="plain" data-i18n="mLiquidityPlain">Liquidity is the money sitting in trading pools. Low liquidity means your swap can move the price a lot, and you may not be able to sell easily.</p>
+      </div>
+      <div class="card metric">
+        <h2 data-i18n="mControl">Who controls the token?</h2>
+        <dl id="controlList"></dl>
+        <p class="plain" data-i18n="mControlPlain">Mint authority = someone can create new tokens out of thin air. Freeze authority = someone can freeze your tokens so you cannot move them. Both should ideally be switched off (“revoked”).</p>
+      </div>
+      <div class="card metric">
+        <h2 data-i18n="mHolders">Who holds it?</h2>
+        <dl id="holderList"></dl>
+        <p class="plain" data-i18n="mHoldersPlain">If a few wallets hold most of the supply, they can crash the price by selling. We show the share of the top 10 holders when the data is available.</p>
+      </div>
+      <div class="card metric">
+        <h2 data-i18n="mPressure">Recent moves &amp; sell pressure</h2>
+        <dl id="pressureList"></dl>
+        <p class="plain" data-i18n="mPressurePlain">Sell pressure is estimated from buy/sell trades in the last 24h when CoinGecko onchain data is available. Without an API key we estimate it from the price change and trading volume instead — and we say so.</p>
+      </div>
+      <div class="card metric">
+        <h2 data-i18n="mSources">Sources</h2>
+        <dl id="sourceList"></dl>
+        <p class="plain">Data: CoinGecko API · Solana RPC. <span data-i18n="mSourcesPlain">Every number above comes from one of these sources — nothing is invented.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card how">
+    <h2 data-i18n="howTitle">How the verdict works</h2>
+    <ol>
+      <li data-i18n="how1"><strong>HIGH RISK</strong> — 3 or more red flags (e.g. mint authority still on, top 10 hold over half the supply, tiny liquidity).</li>
+      <li data-i18n="how2"><strong>CAUTION</strong> — 1–2 yellow flags, or we could not verify something important.</li>
+      <li data-i18n="how3"><strong>SAFE TO LOOK</strong> — no red flag found in the data we could check. Still not a promise the price goes up.</li>
+    </ol>
+    <p class="plain" data-i18n="howNote">CoinGecko onchain endpoints (pools, top holders) require an API key as of Dec 2026 — without a key the app uses CoinGecko’s keyless contract endpoint + Solana RPC directly, and clearly labels anything it could not check. Add a key (see README) to unlock full pool and holder data.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Check Before You Ape — Long Tail Hackathon, Consumer Apps track. Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Solana. Built 6 Dec 2026. Not financial advice.</p>
+  </footer>
+</main>
+</body>
+</html>

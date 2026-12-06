@@ -1,0 +1,93 @@
+/* Check Before You Ape — fierce / clean. Dark charcoal + amber. NO purple. */
+:root {
+  --bg: #0d0d0f;
+  --card: #17181c;
+  --card2: #1e2026;
+  --text: #f5f2ea;
+  --muted: #a8a49a;
+  --line: #2c2e35;
+  --amber: #ffb000;
+  --amber-dark: #e09a00;
+  --green: #2fd47a;
+  --red: #ff453a;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+}
+a { color: var(--amber); }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 20px; border-bottom: 3px solid var(--amber);
+  position: sticky; top: 0; background: rgba(13,13,15,.96); z-index: 5;
+}
+.brand { font-weight: 900; letter-spacing: .06em; font-size: 18px; }
+.brand::before { content: ""; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 48px; }
+.hero h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 18px 0 8px; font-weight: 900; }
+.sub { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 8px; }
+.wallet-line { font-size: 14px; color: var(--muted); }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; margin-top: 18px;
+}
+.big-label { display: block; font-weight: 800; font-size: 20px; margin-bottom: 10px; }
+.input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+#tokenInput {
+  flex: 1; min-width: 260px; font-size: 17px; padding: 16px 14px;
+  border-radius: 10px; border: 2px solid var(--line);
+  background: #0a0a0c; color: var(--text); font-family: ui-monospace, monospace;
+}
+#tokenInput:focus { outline: none; border-color: var(--amber); }
+.btn {
+  border: 1px solid var(--line); background: var(--card2); color: var(--text);
+  border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 15px;
+}
+.btn:hover { border-color: var(--amber); }
+.btn.primary { background: var(--amber); color: #111; border-color: var(--amber); }
+.btn.primary:hover { background: var(--amber-dark); }
+.btn.big { font-size: 19px; padding: 16px 26px; }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.examples { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--muted); }
+.chip {
+  background: var(--card2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 700;
+}
+.chip:hover { border-color: var(--amber); color: var(--amber); }
+.status { min-height: 22px; color: var(--muted); margin: 12px 0 0; }
+.status.err { color: var(--red); }
+.sample-banner {
+  margin-top: 12px; padding: 12px; border-radius: 10px;
+  background: #3a2f00; border: 1px solid var(--amber); color: #ffe1a1; font-weight: 700;
+}
+.result { margin-top: 8px; }
+.verdict { border-radius: var(--radius); padding: 24px; border: 3px solid var(--line); background: var(--card); }
+.verdict.safe { border-color: var(--green); }
+.verdict.caution { border-color: var(--amber); }
+.verdict.high { border-color: var(--red); }
+.verdict-label { font-size: clamp(28px, 6vw, 44px); font-weight: 900; line-height: 1.1; }
+.verdict.safe .verdict-label { color: var(--green); }
+.verdict.caution .verdict-label { color: var(--amber); }
+.verdict.high .verdict-label { color: var(--red); }
+.verdict-why { font-size: 18px; margin: 10px 0; }
+.reasons { margin: 10px 0; padding-left: 22px; font-size: 17px; }
+.reasons li { margin: 6px 0; }
+.disclaimer { font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 16px; }
+.metric h2 { margin: 0 0 10px; font-size: 19px; }
+.metric dl { margin: 0; }
+.metric dt { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin-top: 10px; }
+.metric dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.metric dd small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.plain { color: var(--muted); font-size: 14px; margin-top: 14px; }
+.how ol { font-size: 16px; }
+.foot { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+@media (max-width: 560px) {
+  .input-row { flex-direction: column; }
+  .btn.big { width: 100%; }
+}
