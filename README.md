@@ -2,6 +2,9 @@
 
 **Track:** Long Tail: Consumer Apps with CoinGecko Data (Superteam Earn / CoinGecko API Hackathon, 1–15 Dec 2026)
 **Lens:** could someone new to crypto use it without help?
+**Repo:** https://github.com/spasysol/check-before-you-ape (public)
+**Demo video:** https://www.youtube.com/watch?v=XjxnbOu-y60 (59 s, YouTube Unlisted)
+**Live demo:** link to be added once hosted (GitHub Pages)
 
 ## What it does
 
@@ -27,7 +30,7 @@ What is checked:
 
 Language toggle **EN / ID** (English default). Wallet connect is optional and read-only — we never ask for a signature or a transaction.
 
-## CoinGecko API role (core to the product)
+## How CoinGecko API is used
 
 CoinGecko data is the core of every verdict — nothing is invented:
 
@@ -41,10 +44,23 @@ CoinGecko data is the core of every verdict — nothing is invented:
 
 Data: [CoinGecko API](https://www.coingecko.com/en/api). Attribution is shown in the app footer and in the Sources panel of every result.
 
-## Solana use
+## How Solana is used
 
 - **Onchain data throughout:** SPL mint account parsed directly from Solana RPC (`getAccountInfo`) to read mint authority and freeze authority — this is not available from CoinGecko, it comes from the chain itself. Plus `getTokenSupply` and `getTokenLargestAccounts` for supply and holder concentration.
 - **Wallet connect (read-only):** Phantom / Solflare / any `window.solana` wallet via the standard wallet-adapter provider interface. Connect shows the address and SOL balance (`getBalance`). No signing, no transactions, ever. Connecting is optional.
+
+## Screenshots
+
+Keyless run, 6 Dec 2026 (no API key — pool/holder fields honestly show "needs CoinGecko API key"; see "How CoinGecko API is used"). BONK auto-checks on load and scores CAUTION.
+
+![BONK check, CAUTION verdict (English)](screenshots/01-bonk-verdict-en.png)
+*BONK check with CAUTION verdict and plain-language reasons.*
+
+![BONK check, Indonesian toggle](screenshots/02-bonk-verdict-id.png)
+*Language toggle EN / ID — hero and labels switch to Indonesian.*
+
+![Metrics detail: price, liquidity, mint/freeze authority](screenshots/03-metrics-detail-en.png)
+*Metric cards with one-line plain-language explanations; pool and holder fields unavailable without a key are labelled, not faked.*
 
 ## How to run locally
 
@@ -63,9 +79,13 @@ node server.js
 # → http://localhost:8080
 
 # With a CoinGecko API key (Analyst/Demo or Pro — claim by 12 Dec 2026):
-COINGECKO_API_KEY=your_key_here COINGECKO_API_TYPE=demo node server.js
+cp .env.example .env   # then fill in COINGECKO_API_KEY in .env
+node server.js
+# or inline: COINGECKO_API_KEY=your_key_here COINGECKO_API_TYPE=demo node server.js
 # COINGECKO_API_TYPE=pro for a Pro key (pro-api.coingecko.com)
 ```
+
+> Keep `.env` out of git: make sure `.env` is listed in `.gitignore` (today only `config.js` is ignored there). Never commit a real key.
 
 **Option C — key in the browser (demo only):**
 
@@ -85,12 +105,12 @@ Then open the app and press CHECK (it auto-checks BONK on load).
 | **Wrapped SOL** | `So11111111111111111111111111111111111111112` |
 | **USDC** | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
 
-## Verified live data (6 Dec 2026, ~07:58 UTC)
+## Verified live data (6 Dec 2026, ~08:02 UTC)
 
 See `TEST-LOG.md` for the full log. Highlights, all fetched live from this VM:
 
-- **BONK** — price $0.00000177, market cap $155.5M, 24h volume $27.2M, 1h +0.72%, 24h +0.32%, 7d −14.13%; mint authority **revoked**, freeze authority **revoked** (Solana RPC, mint account parsed byte-by-byte); supply 87,994,262,969,492.39.
-- **Wrapped SOL** — price $59.07–59.11, market cap ~$35.0B, 24h +2.45%, 24h volume ~$6.5B.
+- **BONK** — price $0.00000176, market cap $155.3M, 24h volume $27.2M, 1h +0.38%, 24h +0.24%, 7d −13.87%; mint authority **revoked**, freeze authority **revoked** (Solana RPC, mint account parsed byte-by-byte); supply 87,994,262,969,492.39.
+- **Wrapped SOL** — price $59.23, 24h +2.83%.
 - **Onchain endpoints without a key:** HTTP 401 `Requests without API key are not allowed for this endpoint` — verified for pools, info, top_holders, token_price, and `/onchain/networks`.
 - **Solana RPC `getTokenLargestAccounts`:** intermittently HTTP 429 (rate-limited) on the public RPC — the app retries once and labels the field unavailable instead of failing the whole check.
 
@@ -102,9 +122,9 @@ Newcomer-first: one huge input, one button, one big verdict. Dark charcoal + amb
 
 ## What is NOT in this build (honest gaps)
 
-- No CoinGecko API key was available at build time (Analyst claim form is due 12 Dec, needs the Superteam Earn profile) — so full onchain pool/holder data is **not yet verified live with a key**. The code paths for it are written and the 401 handling is verified; they need one run with a real key before submission.
-- `getTokenLargestAccounts` on the public Solana RPC is rate-limit flaky; a dedicated RPC or the CoinGecko top_holders endpoint (with key) is the fix.
-- No demo video yet (max 3 min, required for submission) and no GitHub repo / Superteam submission — local build only, per task scope.
+- A complimentary CoinGecko Analyst API key was claimed on 6 Dec 2026 (free access until 31 Dec 2026), but the app has **not yet been run end-to-end with a key** — so full onchain pool/holder data is **not yet verified live with a key**. The code paths for it are written and the 401 handling is verified; they need one run with a real key before submission.
+- `getTokenLargestAccounts` on the public Solana RPC is rate-limit flaky; a dedicated RPC or the CoinGecko top_holders endpoint (with key) is the fix. The Solana RPC `getAccountInfo` call for mint/freeze authority can also fail from some networks — the app labels the field "could not check" instead of guessing.
+- Demo video (59 s) and public GitHub repo exist — see links at the top. Superteam Earn submission is still pending; the live-demo link is pending hosting.
 - This is not financial advice. A "safe to look" verdict means no obvious red flag was found, not that the price will go up.
 
 ## Files
@@ -114,5 +134,7 @@ Newcomer-first: one huge input, one button, one big verdict. Dark charcoal + amb
 - `app.js` — all logic: CoinGecko + Solana RPC, scoring, wallet connect, i18n
 - `sample-data.js` — labelled cached BONK snapshot, shown only if every live call fails
 - `config.example.js` — copy to `config.js` for a browser-side key (gitignored)
+- `.env.example` — copy to `.env` for a server-side key via `server.js` (`COINGECKO_API_KEY`, `COINGECKO_API_TYPE`); `.env` must stay gitignored
 - `server.js` — Node static server + `/api/coingecko` proxy (key stays server-side)
+- `screenshots/` — 3 screenshots from the keyless run (see Screenshots above)
 - `TEST-LOG.md` — verification log with real numbers
