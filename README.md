@@ -4,7 +4,7 @@
 **Lens:** could someone new to crypto use it without help?
 **Repo:** https://github.com/spasysol/check-before-you-ape (public)
 **Demo video:** https://www.youtube.com/watch?v=XjxnbOu-y60 (59 s, YouTube Unlisted)
-**Live demo:** link to be added once hosted (GitHub Pages)
+**Live demo:** https://spasysol.github.io/check-before-you-ape/
 
 ## What it does
 
